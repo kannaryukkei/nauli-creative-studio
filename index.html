@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nauli Creative Studio — Website custom, bukan template. Mulai 500rb.</title>
+<meta name="description" content="Nauli Creative Studio: landing page custom mulai 500rb. Design anti-template, booking langsung ke WhatsApp, tampilan HP setara desktop. Konsultasi 24 jam.">
+<meta name="theme-color" content="#14100E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314100E'/%3E%3Ctext x='50%25' y='56%25' font-family='Arial Black,Arial' font-size='38' font-weight='900' fill='%23E8A33D' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14100E;
+  --cream:#F3E7D3;
+  --amber:#E8A33D;
+  --muted:rgba(243,231,211,.64);
+  --faint:rgba(243,231,211,.4);
+  --line:rgba(243,231,211,.14);
+  --line-strong:rgba(243,231,211,.26);
+  --display:'Anton','Arial Narrow',Impact,sans-serif;
+  --body:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --maxw:1180px;
+  --pad:clamp(20px,4vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--cream);
+  font-family:var(--body);font-size:16px;line-height:1.6;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--amber);color:#14100E}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+p{margin:0}
+
+.wrap{width:min(var(--maxw),calc(100% - var(--pad) * 2));margin-inline:auto}
+
+/* ---------- atmosphere ---------- */
+.grain{
+  position:fixed;inset:0;z-index:900;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:240px 240px;
+}
+.n-anchor{
+  position:fixed;top:50%;right:-0.16em;transform:translateY(-50%);
+  font-family:var(--display);font-size:clamp(320px,72vh,860px);
+  line-height:.8;color:transparent;
+  -webkit-text-stroke:1px rgba(243,231,211,.085);
+  z-index:0;pointer-events:none;user-select:none;
+}
+.thread{
+  position:fixed;top:0;right:0;width:min(230px,30vw);height:100vh;
+  z-index:0;pointer-events:none;opacity:.6;
+}
+.thread path{
+  fill:none;stroke:var(--amber);stroke-width:1.4;stroke-linecap:round;
+  stroke-dasharray:2 13;animation:flow 7s linear infinite;
+  vector-effect:non-scaling-stroke;
+}
+@keyframes flow{to{stroke-dashoffset:-150}}
+
+.site-head,main,.site-foot{position:relative;z-index:2}
+
+/* ---------- header ---------- */
+.site-head{padding:20px 0}
+.head-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand-name{font-family:var(--display);font-size:clamp(1.1rem,2vw,1.4rem);letter-spacing:.05em;line-height:1;text-transform:uppercase}
+.brand-sub{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+.head-wa{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:.08em;color:var(--muted);
+  border:1px solid var(--line);padding:8px 12px;border-radius:999px;
+  transition:border-color .25s,color .25s;white-space:nowrap;
+}
+.head-wa::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(232,163,61,.18)}
+.head-wa:hover{border-color:var(--amber);color:var(--cream)}
+
+/* ---------- shared type ---------- */
+.eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+  margin:0 0 22px;
+}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--amber)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-weight:700;font-size:15px;letter-spacing:.01em;
+  padding:16px 24px;border-radius:6px;border:1px solid transparent;
+  cursor:pointer;transition:transform .25s,background .25s,color .25s,box-shadow .25s;
+  text-align:center;
+}
+.btn-amber{background:var(--amber);color:#17110C;box-shadow:0 14px 34px -12px rgba(232,163,61,.6)}
+.btn-amber:hover{transform:translateY(-2px);box-shadow:0 20px 42px -12px rgba(232,163,61,.75)}
+.btn-wide{width:100%}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(20px,4vw,48px) 0 clamp(56px,8vw,96px)}
+.hero-inner{
+  display:grid;grid-template-columns:1.05fr .95fr;
+  gap:clamp(24px,4vw,56px);align-items:center;
+  min-height:min(700px,calc(100vh - 120px));
+}
+.hero-title{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(3.4rem,9.6vw,8.6rem);
+  line-height:.84;letter-spacing:-.005em;text-transform:uppercase;
+  margin:0 0 24px;
+}
+.hero-title span{display:block}
+.hero-title span:last-child{color:var(--amber)}
+.hero-sub{
+  font-size:clamp(1.05rem,1.9vw,1.35rem);line-height:1.45;
+  color:rgba(243,231,211,.84);max-width:34ch;margin:0 0 30px;
+}
+.hero-cta{display:flex;align-items:center;gap:16px 22px;flex-wrap:wrap;margin-bottom:14px}
+.hero-price{display:flex;flex-direction:column;line-height:1}
+.hero-price span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.hero-price strong{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,3.6vw,2.7rem);letter-spacing:.01em}
+.hero-note{font-size:12px;color:var(--faint);letter-spacing:.02em}
+
+/* deck */
+.hero-deck{position:relative;height:640px}
+.pcard{
+  position:absolute;
+  width:clamp(190px,19vw,270px);
+  padding:16px;border-radius:6px;
+  background:var(--c-bg);color:var(--c-fg);
+  border:1px solid color-mix(in srgb,var(--c-fg) 14%,transparent);
+  box-shadow:0 26px 54px -20px rgba(0,0,0,.8);
+  transform:translate3d(calc(var(--tx,0px) * var(--depth,1)),calc(var(--ty,0px) * var(--depth,1)),0) rotate(var(--rot,0deg));
+  transition:transform .35s cubic-bezier(.22,.8,.24,1);
+  will-change:transform;
+}
+.pcard:nth-child(1){top:0;left:6%;--rot:-8deg;--depth:1.2;z-index:5}
+.pcard:nth-child(2){top:12%;left:44%;--rot:6deg;--depth:.9;z-index:4}
+.pcard:nth-child(3){top:30%;left:0;--rot:3deg;--depth:1.05;z-index:3}
+.pcard:nth-child(4){top:50%;left:40%;--rot:-5deg;--depth:.8;z-index:2}
+.pcard:nth-child(5){top:67%;left:12%;--rot:8deg;--depth:1.15;z-index:1}
+
+.pc-bar{display:flex;align-items:center;gap:4px;margin-bottom:14px}
+.pc-bar i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.28}
+.pc-bar span{margin-left:auto;font-size:8px;letter-spacing:.14em;opacity:.55}
+.pc-kicker{font-size:8px;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin:0 0 6px}
+.pc-name{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:.9;
+  text-transform:uppercase;letter-spacing:.01em;margin:0 0 8px;
+}
+.pc-tag{font-size:10px;line-height:1.4;opacity:.75;margin:0 0 14px}
+.pc-label{
+  font-size:7.5px;line-height:1.35;letter-spacing:.04em;opacity:.55;margin:0;
+  padding-top:10px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);
+}
+
+/* ---------- sections ---------- */
+.section{padding:clamp(64px,9vw,110px) 0;position:relative}
+.sec-head{margin-bottom:clamp(32px,5vw,56px);max-width:900px}
+.sec-kicker{
+  display:flex;align-items:center;gap:10px;
+  font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);
+  margin:0 0 16px;
+}
+.sec-kicker::before{content:'';width:22px;height:1px;background:var(--amber)}
+.sec-title{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(2.4rem,6.4vw,5rem);line-height:.88;
+  text-transform:uppercase;letter-spacing:.005em;margin:0 0 16px;
+}
+.sec-note{color:var(--muted);font-size:clamp(.95rem,1.6vw,1.05rem);max-width:58ch}
+
+/* portfolio */
+.porto-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.4vw,28px);align-items:start}
+.porto-grid .big-card:nth-child(2),
+.porto-grid .big-card:nth-child(4){margin-top:clamp(28px,5vw,64px)}
+.porto-grid .big-card:nth-child(5){grid-column:1/-1;min-height:280px}
+
+.big-card{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+  min-height:clamp(320px,34vw,420px);
+  padding:clamp(22px,3vw,32px);border-radius:10px;
+  background:var(--c-bg);color:var(--c-fg);
+  border:1px solid color-mix(in srgb,var(--c-fg) 16%,transparent);
+  transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s;
+}
+.big-card:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 34px 70px -24px rgba(0,0,0,.8)}
+.big-card::after{
+  content:attr(data-initial);
+  position:absolute;right:-.04em;bottom:-.24em;
+  font-family:var(--display);font-size:clamp(10rem,20vw,18rem);line-height:1;
+  color:var(--c-fg);opacity:.07;pointer-events:none;
+}
+.bc-top,.bc-mid,.bc-label{position:relative;z-index:1}
+.bc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.bc-badge{border:1px solid currentColor;padding:4px 9px;border-radius:999px;font-size:8px;letter-spacing:.16em}
+.bc-mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+.bc-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.7;margin:0 0 10px}
+.bc-name{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(2.2rem,5.4vw,4.2rem);line-height:.86;
+  text-transform:uppercase;letter-spacing:.01em;margin:0 0 12px;
+}
+.bc-tag{font-size:clamp(.9rem,1.5vw,1.05rem);max-width:34ch;opacity:.82;margin:0}
+.bc-label{
+  font-size:10px;line-height:1.4;letter-spacing:.04em;opacity:.55;margin:0;padding-top:14px;
+  border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);
+}
+
+/* get */
+.get-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+}
+.get-item{background:var(--bg);padding:clamp(24px,3.6vw,40px);display:flex;flex-direction:column;gap:12px}
+.get-num{font-family:var(--display);font-size:1.5rem;line-height:1;color:var(--amber)}
+.get-title{font-size:clamp(1.15rem,2vw,1.5rem);font-weight:700;line-height:1.2;margin:0}
+.get-text{color:var(--muted);font-size:.98rem;margin:0}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,28px);position:relative}
+.steps::before{
+  content:'';position:absolute;left:0;right:0;top:26px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(232,163,61,.55) 12%,rgba(232,163,61,.55) 88%,transparent);
+}
+.step{position:relative;padding-top:72px}
+.step-num{position:absolute;top:0;left:0;font-family:var(--display);font-size:clamp(2.2rem,4vw,3.2rem);line-height:.8;color:var(--amber)}
+.step-title{font-size:clamp(1.1rem,1.8vw,1.35rem);font-weight:700;line-height:1.2;margin:0 0 8px}
+.step-text{color:var(--muted);font-size:.96rem;margin:0}
+
+/* price */
+.price-panel{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);
+  border:1px solid rgba(232,163,61,.32);border-radius:12px;
+  padding:clamp(24px,4vw,52px);
+  background:linear-gradient(160deg,rgba(232,163,61,.1),rgba(232,163,61,.01) 55%);
+}
+.price-left,.price-right{display:flex;flex-direction:column;justify-content:center}
+.price-kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
+.price-big{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(4.2rem,11vw,8.4rem);line-height:.8;letter-spacing:.01em;margin:0 0 10px;
+}
+.price-big span{color:var(--amber)}
+.price-sub{color:var(--muted);margin:0 0 22px;font-size:1rem}
+.price-list{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:12px}
+.price-list li{display:flex;gap:12px;align-items:flex-start;font-size:.98rem;color:rgba(243,231,211,.88)}
+.price-list li::before{content:'';width:14px;height:1px;background:var(--amber);margin-top:.72em;flex:none}
+.price-note{font-size:12px;line-height:1.55;color:var(--faint);margin:0 0 22px}
+
+/* faq */
+.faq{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:22px 0;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+  font-size:clamp(1.05rem,2vw,1.35rem);font-weight:600;line-height:1.25;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{
+  content:'+';font-family:var(--display);font-size:1.5rem;line-height:1;
+  color:var(--amber);flex:none;transition:transform .25s;
+}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-a{padding:0 0 24px;color:var(--muted);max-width:72ch;font-size:.98rem}
+
+/* closing */
+.closing{padding:clamp(72px,10vw,120px) 0 clamp(32px,5vw,56px)}
+.closing-title{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(2.8rem,9vw,7rem);line-height:.84;
+  text-transform:uppercase;margin:0 0 18px;
+}
+.closing-sub{color:var(--muted);max-width:54ch;margin:0 0 36px;font-size:clamp(1rem,1.8vw,1.15rem)}
+.lead-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:780px;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field--full{grid-column:1/-1}
+.field label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.field input,.field textarea{
+  background:rgba(243,231,211,.04);border:1px solid var(--line);border-radius:6px;
+  padding:14px 16px;color:var(--cream);font-size:15px;
+  transition:border-color .2s,background .2s;resize:vertical;
+}
+.field input::placeholder,.field textarea::placeholder{color:rgba(243,231,211,.3)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--amber);background:rgba(232,163,61,.06)}
+.lead-form .btn{grid-column:1/-1}
+.form-hint{grid-column:1/-1;font-size:12px;color:var(--faint);line-height:1.5}
+
+.wa-giant{
+  display:flex;flex-direction:column;gap:6px;
+  border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);
+  padding:clamp(24px,4vw,40px) 0;margin-top:clamp(32px,5vw,56px);
+  transition:border-color .3s;
+}
+.wa-giant-label{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(2rem,7.2vw,5.4rem);line-height:.9;
+  text-transform:uppercase;letter-spacing:.01em;transition:color .3s;
+}
+.wa-giant-num{font-size:clamp(.9rem,1.6vw,1.1rem);letter-spacing:.14em;color:var(--muted)}
+.wa-giant:hover .wa-giant-label{color:var(--amber)}
+.wa-giant:hover{border-color:var(--amber)}
+
+.site-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:12px;padding:24px 0 40px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--faint);
+}
+.site-foot a:hover{color:var(--amber)}
+
+.fab{
+  position:fixed;right:18px;bottom:18px;z-index:950;
+  width:52px;height:52px;border-radius:50%;
+  background:var(--amber);color:#17110C;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:13px;letter-spacing:.04em;
+  box-shadow:0 12px 30px -8px rgba(0,0,0,.7);
+  transition:transform .25s;
+}
+.fab:hover{transform:translateY(-3px) scale(1.04)}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr;min-height:0}
+  .hero-deck{
+    height:auto;display:flex;gap:14px;overflow-x:auto;
+    padding:18px 4px 26px;
+    margin-inline:calc(-1 * var(--pad));
+    padding-left:var(--pad);padding-right:var(--pad);
+    scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+  }
+  .pcard{position:relative;flex:0 0 auto;width:min(74vw,260px);top:auto;left:auto;scroll-snap-align:start}
+  .pcard:nth-child(1){--rot:-4deg}
+  .pcard:nth-child(2){--rot:3deg}
+  .pcard:nth-child(3){--rot:-2deg}
+  .pcard:nth-child(4){--rot:4deg}
+  .pcard:nth-child(5){--rot:-3deg}
+  .n-anchor{font-size:clamp(260px,60vh,460px);right:-0.22em}
+  .thread{width:90px;opacity:.4}
+}
+@media (max-width:820px){
+  .porto-grid{grid-template-columns:1fr}
+  .porto-grid .big-card:nth-child(2),
+  .porto-grid .big-card:nth-child(4){margin-top:0}
+  .porto-grid .big-card:nth-child(5){grid-column:auto}
+  .big-card{min-height:300px}
+  .get-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:28px}
+  .steps::before{display:none}
+  .step{padding-top:0}
+  .step-num{position:static;display:block;margin-bottom:10px;font-size:2.2rem}
+  .price-panel{grid-template-columns:1fr}
+  .lead-form{grid-template-columns:1fr}
+  .brand-sub{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+
+/* etalase Claude */
+.e-hero{--t:10.8vw;--glow:#8A5A2B;position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - 70px);display:flex;flex-direction:column;justify-content:center;padding-bottom:16px}
+.e-hero::before{content:'';position:absolute;z-index:-1;left:-6%;right:-6%;top:36%;bottom:17%;background:var(--glow);transform:rotate(-5deg);transition:background .5s}
+.e-title{font:400 var(--t)/.86 var(--display);text-transform:uppercase;text-align:center;white-space:nowrap;margin:0}
+.e-title span:last-child{color:var(--amber)}
+.e-rail{--w:min(48vw,640px,72svh);position:relative;z-index:2;display:flex;gap:2vw;overflow-x:auto;margin-top:calc(var(--t) * -.24);padding:20px calc(50% - var(--w) / 2) 26px;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+.e-rail::-webkit-scrollbar{display:none}
+.e-rail.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.e-win{display:block;padding:0;border:0;border-radius:12px;overflow:hidden;background:#241C17;text-align:left;cursor:pointer;box-shadow:0 40px 80px -28px #000}
+.e-win:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.e-rail .e-win{flex:0 0 var(--w);scroll-snap-align:center;cursor:inherit;transform-origin:50% 100%;transform:translateY(calc(var(--d,0) * var(--d,0) * 24px)) rotate(calc(var(--d,0) * 6deg)) scale(calc(1 - var(--a,0) * .14)) perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.e-bar{display:flex;align-items:center;gap:5px;padding:8px 12px;background:var(--cream);color:#14100E;font-size:11px;font-weight:700}
+.e-bar i{width:7px;height:7px;border-radius:50%;background:#14100E;opacity:.3}
+.e-bar span{margin-left:auto;font-weight:500}
+.e-shot{display:block;position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--c);color:var(--f,#F3E7D3)}
+.e-shot b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;font:400 clamp(2.4rem,5vw,4.8rem)/.9 var(--display);text-transform:uppercase}
+.e-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--y,0%);pointer-events:none}
+.e-lab{display:block;padding:7px 12px 9px;font-size:10px;line-height:1.5;color:var(--muted)}
+.e-buy{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;padding:0 var(--pad)}
+.e-price{margin:0;font:400 clamp(2.5rem,5vw,4rem)/1 var(--display);color:var(--amber)}
+.e-price small{font:600 12px var(--body);color:var(--cream);margin-right:8px}
+.e-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:var(--bg);cursor:pointer}
+.e-note{width:100%;margin:0;text-align:center;font-size:12px;color:var(--cream)}
+.fab.e-off{opacity:0;pointer-events:none}
+
+.e-porto{padding:clamp(72px,9vw,130px) 0;overflow:hidden}
+.e-h2{margin:0 0 14px;font:400 clamp(3rem,9vw,8rem)/.88 var(--display);text-transform:uppercase}
+.e-row{display:grid;grid-template-columns:repeat(12,1fr);align-items:start;margin-top:clamp(56px,8vw,110px)}
+.e-name{grid-area:1/1/2/9;margin:0;font:400 clamp(4rem,14vw,12.5rem)/.82 var(--display);text-transform:uppercase;color:var(--amber)}
+.e-row .e-win{grid-area:1/5/2/13;position:relative;width:100%;margin-top:clamp(56px,9vw,130px);transform:rotate(var(--r));transition:transform .35s}
+.e-row .e-win:hover{transform:rotate(0) scale(1.03)}
+.e-row:nth-of-type(even) .e-name{grid-column:5/13;text-align:right;color:var(--cream)}
+.e-row:nth-of-type(even) .e-win{grid-column:1/9}
+.e-end{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:72px}
+
+.e-view{width:min(1000px,94vw);height:90svh;max-height:none;padding:0;border:1px solid var(--line-strong);border-radius:14px;background:var(--bg);color:var(--cream);overflow:hidden}
+.e-view[open]{display:flex;flex-direction:column}
+.e-view::backdrop{background:rgba(10,8,7,.88)}
+.e-vhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;line-height:1.4}
+.e-vhead button{background:none;border:1px solid var(--line-strong);border-radius:99px;padding:9px 16px;cursor:pointer}
+.e-scroll{flex:1;overflow:auto;background:#241C17;text-align:center}
+.e-scroll img{width:100%}
+.e-view .btn{margin:10px}
+
+@media(max-width:700px){
+  .e-hero{--t:16.8vw;min-height:0;justify-content:flex-start}
+  .e-title{white-space:normal}.e-title span{display:block}
+  .e-rail{--w:76vw;gap:8px;padding-bottom:20px}
+  .e-shot{aspect-ratio:4/5;max-height:32svh}
+  .e-buy{gap:8px 14px}.e-buy .btn{padding:14px 18px}
+  .e-nav{display:none}
+  .e-row{display:block}
+  .e-row:nth-of-type(n) .e-name{text-align:left}
+  .e-row .e-win{margin-top:-20px}
+  .e-row .e-shot{max-height:none}
+}
+
+
+/* ===== POLES ===== */
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* reveal: class .rv/.in dipasang JS, tanpa JS semua tampil */
+.rv{opacity:0;translate:0 28px}
+.rv.in{opacity:1;translate:0 0;transition:opacity .7s ease var(--dl,0s),translate .9s cubic-bezier(.2,.8,.2,1) var(--dl,0s)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em 0;margin:-.08em 0}
+.w>i{display:inline-block;font-style:normal;transform:translateY(115%);transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--k,0) * 70ms)}
+.up .w>i{transform:none}
+
+/* tombol + tekan */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn:active{transform:translateY(0) scale(.97);transition-duration:.08s}
+.btn-amber::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-120%)}
+@media (hover:hover){.btn-amber:hover::after{transform:translateX(120%);transition:transform .7s}}
+.btn.busy{pointer-events:none}
+.btn.busy::after{animation:sweep 1s linear infinite}
+.fab:active,.head-wa:active{transform:scale(.94)}
+.e-row .e-win:active{transform:rotate(0) scale(.99)}
+@keyframes sweep{to{transform:translateX(120%)}}
+
+/* ---- Yang kamu dapat ---- */
+.get-grid{grid-template-columns:1.1fr 1fr;grid-template-rows:repeat(3,auto)}
+.get-item{position:relative;isolation:isolate;overflow:hidden;transition:background-color .35s}
+.get-item:first-child{grid-row:1/4;justify-content:flex-end;min-height:clamp(320px,36vw,460px)}
+.get-item:first-child .get-title{font:400 clamp(2.3rem,5vw,4.2rem)/.9 var(--display);text-transform:uppercase}
+.get-item:first-child .get-text{max-width:30ch;font-size:1.05rem}
+.get-item::before{content:'';position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(232,163,61,.14),transparent 70%)}
+.get-item::after{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--amber);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.get-title{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.get-item:active{background-color:rgba(232,163,61,.06)}
+.get-item:active::after{transform:scaleX(1)}
+@media (hover:hover){.get-item:hover::before{opacity:1}.get-item:hover::after{transform:scaleX(1)}.get-item:hover .get-title{transform:translateX(6px)}}
+
+/* ---- Cara kerja: garis terisi saat scroll ---- */
+.steps{--p:1}
+.steps::before{top:12px;height:1px;background:var(--line-strong)}
+.steps::after{content:'';position:absolute;left:0;right:0;top:11px;height:2px;background:var(--amber);transform-origin:0 50%;transform:scaleX(var(--p))}
+.step{padding-top:92px}
+.step-num{top:34px}
+.step::before,.step::after{content:'';position:absolute;left:0;top:6px;width:13px;height:13px;border-radius:50%;pointer-events:none}
+.step::before{background:var(--amber);border:2px solid var(--amber)}
+.step::after{border:1px solid var(--amber);opacity:0}
+.step-title,.step-text{transition:opacity .5s}
+.steps.live .step::before{background:var(--bg);border-color:var(--line-strong);transition:background-color .4s,border-color .4s}
+.steps.live .step-num{color:transparent;-webkit-text-stroke:1px rgba(232,163,61,.6);transition:color .5s}
+.steps.live .step:not(.on) .step-title,.steps.live .step:not(.on) .step-text{opacity:.38}
+.steps.live .step.on::before{background:var(--amber);border-color:var(--amber)}
+.steps.live .step.on .step-num{color:var(--amber)}
+.steps.live .step.on::after{animation:ping .9s ease-out}
+@keyframes ping{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(3)}}
+@media (max-width:820px){
+  .steps{padding-left:38px;gap:34px}
+  .steps::before{display:block;left:6px;right:auto;top:6px;bottom:6px;width:1px;height:auto}
+  .steps::after{left:5.5px;right:auto;top:6px;bottom:6px;width:2px;height:auto;transform-origin:50% 0;transform:scaleY(var(--p))}
+  .step{padding-top:0}
+  .step::before,.step::after{left:-38px;top:5px}
+  .step-num{position:static;margin-bottom:8px}
+}
+
+/* ---- Harga: adegan ---- */
+.price-panel{position:relative;overflow:hidden;isolation:isolate}
+.price-panel::before{content:'';position:absolute;inset:-20% 0;z-index:-1;background:linear-gradient(100deg,transparent 35%,rgba(232,163,61,.2) 50%,transparent 65%);transform:translateX(-120%)}
+.price-panel.lit::before{animation:sweep 1.7s cubic-bezier(.3,.6,.2,1) .15s 1 both}
+.price-big .mu{color:var(--cream)}
+.pn{display:inline-grid}
+.pn::before{content:attr(data-to);visibility:hidden;grid-area:1/1}
+.pn b{grid-area:1/1;font-weight:inherit}
+.price-list li{transition:opacity .6s ease calc(.4s + var(--n,0) * 90ms),translate .7s cubic-bezier(.2,.8,.2,1) calc(.4s + var(--n,0) * 90ms)}
+.price-list li::before{transform-origin:0 50%;transition:transform .5s ease calc(.7s + var(--n,0) * 90ms)}
+.price-panel.arm .price-list li{opacity:0;translate:-14px 0}
+.price-panel.arm .price-list li::before{transform:scaleX(0)}
+
+/* ---- FAQ ---- */
+.faq-item{position:relative}
+.faq-item::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--amber);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.faq-item[open]::after{transform:scaleX(1)}
+.faq-item summary span{transition:transform .35s cubic-bezier(.2,.8,.2,1),color .25s}
+.faq-item summary:active{opacity:.7}
+.faq-item[open] .faq-a{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (hover:hover){.faq-item summary:hover span{transform:translateX(6px);color:var(--amber)}}
+@supports (interpolate-size:allow-keywords){
+  :root{interpolate-size:allow-keywords}
+  .faq-item::details-content{block-size:0;overflow:clip;transition:block-size .4s cubic-bezier(.2,.8,.2,1),content-visibility .4s allow-discrete}
+  .faq-item[open]::details-content{block-size:auto}
+}
+
+/* ---- Penutup: gong ---- */
+.closing{position:relative;overflow:hidden;isolation:isolate}
+.closing::before,.closing::after{content:'';position:absolute;left:50%;top:34%;width:min(130vw,980px);aspect-ratio:1;border-radius:50%;translate:-50% -50%;z-index:-1;pointer-events:none}
+.closing::before{background:radial-gradient(circle,rgba(232,163,61,.2),transparent 62%);transition:scale 1.6s cubic-bezier(.16,1,.3,1),opacity 1.2s}
+.closing::after{border:1px solid rgba(232,163,61,.5);opacity:0;scale:.12}
+.closing.arm::before{scale:.3;opacity:0}
+.closing.lit::after{animation:gong 2.2s cubic-bezier(.2,.6,.2,1) .25s 1 both}
+@keyframes gong{from{scale:.12;opacity:.7}to{scale:1;opacity:0}}
+
+.lf{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"f p" "s p";gap:20px clamp(24px,4vw,56px);max-width:1040px;align-items:start}
+.lf-fields{grid-area:f;display:grid;gap:16px}
+.lf-prev{grid-area:p;position:sticky;top:24px}
+.lf-send{grid-area:s;display:grid;gap:12px}
+.field{position:relative}
+.field label{text-transform:none;letter-spacing:.02em;font-size:13px;transition:color .2s}
+.field:focus-within label{color:var(--amber)}
+.field::after{content:'';position:absolute;left:8px;right:8px;bottom:0;height:2px;border-radius:2px;background:var(--amber);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.field.ok::after,.field:focus-within::after{transform:scaleX(1)}
+.lf-prev-h{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:13px;color:var(--muted)}
+.lf-meter{display:flex;gap:4px}
+.lf-meter i{width:22px;height:3px;border-radius:2px;background:var(--line-strong);transition:background-color .3s}
+.lf-meter i.on{background:var(--amber)}
+.wa-bubble{background:var(--cream);color:#14100E;padding:16px 18px;border-radius:16px 16px 4px 16px;font-size:15px;line-height:1.55;max-height:18rem;overflow:auto;overflow-wrap:anywhere;box-shadow:0 24px 50px -24px #000}
+.wa-bubble mark{background:rgba(232,163,61,.38);color:inherit;border-radius:3px;padding:0 3px;margin:0 -1px}
+.wa-bubble mark.pop{animation:flash .6s ease-out}
+@keyframes flash{from{background:rgba(232,163,61,.95)}to{background:rgba(232,163,61,.38)}}
+.lf-cap{margin:10px 0 0;font-size:12px;color:var(--faint)}
+
+.wa-giant{position:relative;overflow:hidden;isolation:isolate;padding-inline:clamp(16px,3vw,32px);border:1px solid var(--line-strong);border-radius:12px}
+.wa-giant::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--amber);transform:scaleY(0);transform-origin:50% 100%;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.wa-giant-label,.wa-giant-num{transition:color .3s}
+.wa-giant:active::before{transform:scaleY(1)}
+.wa-giant:active .wa-giant-label,.wa-giant:active .wa-giant-num{color:#17110C}
+@media (hover:hover){
+  .wa-giant:hover::before{transform:scaleY(1)}
+  .wa-giant:hover .wa-giant-label,.wa-giant:hover .wa-giant-num{color:#17110C}
+}
+@media (max-width:820px){
+  .get-grid{grid-template-columns:1fr}
+  .get-item:first-child{grid-row:auto;min-height:0}
+  .lf{grid-template-columns:1fr;grid-template-areas:"f" "p" "s"}
+  .lf-prev{position:static}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv,.rv.in{opacity:1;translate:none}
+  .w>i{transform:none}
+  .btn-amber::after{display:none}
+}
+
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nauli Creative Studio — Website custom, bukan template. Mulai 500rb.">
+<meta property="og:description" content="Landing page custom mulai 500rb. Design anti-template, booking langsung ke WhatsApp, tampilan HP setara desktop. Konsultasi 24 jam.">
+<meta property="og:image" content="og-nauli.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Nauli Creative Studio","description":"Landing page custom mulai 500rb, design anti-template, booking langsung ke WhatsApp.","telephone":"+62-812-4602-7946","priceRange":"Rp500.000+","contactPoint":{"@type":"ContactPoint","telephone":"+62-812-4602-7946","contactType":"sales"}}
+</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="n-anchor" aria-hidden="true">N</div>
+<svg class="thread" viewBox="0 0 200 1000" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M130 -20 C 60 180, 190 330, 110 500 C 40 670, 170 810, 90 1020"/>
+</svg>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="Nauli Creative Studio">
+      <span class="brand-name">Nauli</span>
+      <span class="brand-sub">Creative Studio</span>
+    </a>
+    <a class="head-wa" href="https://wa.me/6281246027946" target="_blank" rel="noopener">0812-4602-7946</a>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="e-hero" id="top">
+  <h1 class="e-title"><span>Bukan</span> <span>Template.</span></h1>
+
+  <div class="e-rail" aria-label="Etalase contoh website">
+    <button type="button" class="e-win" data-name="Sekar Pagi" data-glow="#B8716E" style="--c:#E9C7C2;--f:#2B1F1C">
+      <span class="e-bar"><i></i><i></i><i></i>Sekar Pagi<span>Florist</span></span>
+      <span class="e-shot"><b>Sekar Pagi</b><img src="contoh/sekar-pagi.webp" alt="Contoh website Sekar Pagi" onerror="this.remove()"></span>
+      <span class="e-lab">Contoh — ilustrasi, bukan klien nyata</span>
+    </button>
+    <button type="button" class="e-win" data-name="Kopi Pagi" data-glow="#8A5A2B" style="--c:#2A1C14">
+      <span class="e-bar"><i></i><i></i><i></i>Kopi Pagi<span>Kedai kopi</span></span>
+      <span class="e-shot"><b>Kopi Pagi</b><img src="contoh/kopi-pagi.webp" alt="Contoh website Kopi Pagi" onerror="this.remove()"></span>
+      <span class="e-lab">Contoh — ilustrasi, bukan klien nyata</span>
+    </button>
+    <button type="button" class="e-win" data-name="Arunika" data-glow="#9A3620" style="--c:#7A2E1E">
+      <span class="e-bar"><i></i><i></i><i></i>Arunika<span>Barbershop</span></span>
+      <span class="e-shot"><b>Arunika</b><img src="contoh/arunika.webp" alt="Contoh website Arunika" onerror="this.remove()"></span>
+      <span class="e-lab">Contoh — ilustrasi, bukan klien nyata</span>
+    </button>
+    <button type="button" class="e-win" data-name="Pangkas Senja" data-glow="#304775" style="--c:#1C212B">
+      <span class="e-bar"><i></i><i></i><i></i>Pangkas Senja<span>Barbershop</span></span>
+      <span class="e-shot"><b>Pangkas Senja</b><img src="contoh/pangkas-senja.webp" alt="Contoh website Pangkas Senja" onerror="this.remove()"></span>
+      <span class="e-lab">Contoh — ilustrasi, bukan klien nyata</span>
+    </button>
+    <button type="button" class="e-win" data-name="Ruang Gerak" data-glow="#56724C" style="--c:#C9D3BF;--f:#1B241D">
+      <span class="e-bar"><i></i><i></i><i></i>Ruang Gerak<span>Studio pilates</span></span>
+      <span class="e-shot"><b>Ruang Gerak</b><img src="contoh/ruang-gerak.webp" alt="Contoh website Ruang Gerak" onerror="this.remove()"></span>
+      <span class="e-lab">Contoh — ilustrasi, bukan klien nyata</span>
+    </button>
+  </div>
+
+  <div class="e-buy">
+    <p class="e-price"><small>mulai</small>500rb</p>
+    <a class="btn btn-amber" href="https://wa.me/6281246027946" target="_blank" rel="noopener">Chat WhatsApp</a>
+    <span class="e-nav">
+      <button type="button" data-step="-1" aria-label="Karya sebelumnya">‹</button>
+      <button type="button" data-step="1" aria-label="Karya berikutnya">›</button>
+    </span>
+    <p class="e-note">Seret etalasenya, ketuk untuk buka. Landing page custom · 0812-4602-7946 · konsultasi 24 jam</p>
+  </div>
+</section>
+
+<section class="e-porto" id="portofolio">
+  <div class="wrap">
+    <h2 class="e-h2">Buka satu. Gulir sampai bawah.</h2>
+    <p class="sec-note">Lima konsep, lima rasa. Semuanya ilustrasi, bukan klien nyata.</p>
+
+    <article class="e-row">
+      <h3 class="e-name">Kopi Pagi</h3>
+      <button type="button" class="e-win" data-name="Kopi Pagi" style="--c:#2A1C14;--r:-2.5deg">
+        <span class="e-bar"><i></i><i></i><i></i>Kedai Kopi · Surabaya<span>Buka penuh</span></span>
+        <span class="e-shot"><b>Kopi Pagi</b><img src="contoh/kopi-pagi.webp" alt="Contoh website Kopi Pagi" onerror="this.remove()"></span>
+        <span class="e-lab">Secangkir pagi yang tidak buru-buru.<br>Contoh — ilustrasi, bukan klien nyata</span>
+      </button>
+    </article>
+    <article class="e-row">
+      <h3 class="e-name">Pangkas Senja</h3>
+      <button type="button" class="e-win" data-name="Pangkas Senja" style="--c:#1C212B;--r:2deg">
+        <span class="e-bar"><i></i><i></i><i></i>Barbershop<span>Buka penuh</span></span>
+        <span class="e-shot"><b>Pangkas Senja</b><img src="contoh/pangkas-senja.webp" alt="Contoh website Pangkas Senja" onerror="this.remove()"></span>
+        <span class="e-lab">Potong rambut sebelum senja turun.<br>Contoh — ilustrasi, bukan klien nyata</span>
+      </button>
+    </article>
+    <article class="e-row">
+      <h3 class="e-name">Arunika</h3>
+      <button type="button" class="e-win" data-name="Arunika" style="--c:#7A2E1E;--r:-2deg">
+        <span class="e-bar"><i></i><i></i><i></i>Barbershop<span>Buka penuh</span></span>
+        <span class="e-shot"><b>Arunika</b><img src="contoh/arunika.webp" alt="Contoh website Arunika" onerror="this.remove()"></span>
+        <span class="e-lab">Cukur rapi, pulang percaya diri.<br>Contoh — ilustrasi, bukan klien nyata</span>
+      </button>
+    </article>
+    <article class="e-row">
+      <h3 class="e-name">Ruang Gerak</h3>
+      <button type="button" class="e-win" data-name="Ruang Gerak" style="--c:#C9D3BF;--f:#1B241D;--r:2.5deg">
+        <span class="e-bar"><i></i><i></i><i></i>Studio Pilates<span>Buka penuh</span></span>
+        <span class="e-shot"><b>Ruang Gerak</b><img src="contoh/ruang-gerak.webp" alt="Contoh website Ruang Gerak" onerror="this.remove()"></span>
+        <span class="e-lab">Tubuh bergerak, pikiran lega.<br>Contoh — ilustrasi, bukan klien nyata</span>
+      </button>
+    </article>
+    <article class="e-row">
+      <h3 class="e-name">Sekar Pagi</h3>
+      <button type="button" class="e-win" data-name="Sekar Pagi" style="--c:#E9C7C2;--f:#2B1F1C;--r:-2deg">
+        <span class="e-bar"><i></i><i></i><i></i>Florist<span>Buka penuh</span></span>
+        <span class="e-shot"><b>Sekar Pagi</b><img src="contoh/sekar-pagi.webp" alt="Contoh website Sekar Pagi" onerror="this.remove()"></span>
+        <span class="e-lab">Bunga untuk hari yang baru.<br>Contoh — ilustrasi, bukan klien nyata</span>
+      </button>
+    </article>
+
+    <div class="e-end">
+      <p class="e-price"><small>landing page custom, mulai</small>500rb</p>
+      <a class="btn btn-amber" href="https://wa.me/6281246027946" target="_blank" rel="noopener">Chat WA 0812-4602-7946</a>
+    </div>
+  </div>
+</section>
+
+<dialog class="e-view" aria-label="Pratinjau contoh">
+  <div class="e-vhead">
+    <span><strong></strong><br><small>Contoh — ilustrasi, bukan klien nyata</small></span>
+    <button type="button">Tutup</button>
+  </div>
+  <div class="e-scroll"></div>
+  <a class="btn btn-amber" target="_blank" rel="noopener">Tanya yang rasanya begini</a>
+</dialog>
+
+  <section class="section" id="dapat">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Empat hal, jelas.</h2>
+      <p class="sec-note" data-r>Tanpa jargon. Ini yang kamu pegang setelah chat.</p>
+    </div>
+    <div class="get-grid" data-r>
+      <div class="get-item">
+        <h3 class="get-title">Design custom anti-template</h3>
+        <p class="get-text">Dibuat dari nol untuk bisnismu. Bukan tema yang sama dengan seribu orang lain.</p>
+      </div>
+      <div class="get-item">
+        <h3 class="get-title">Booking langsung ke WhatsApp</h3>
+        <p class="get-text">Harga, jadwal, dan booking — semuanya lewat chat. Tanpa formulir panjang.</p>
+      </div>
+      <div class="get-item">
+        <h3 class="get-title">Harga di depan</h3>
+        <p class="get-text">Mulai 500rb, dijelaskan sejak awal. Tidak ada angka yang muncul belakangan.</p>
+      </div>
+      <div class="get-item">
+        <h3 class="get-title">HP setara desktop</h3>
+        <p class="get-text">Tampilan ponsel dirancang serius, bukan versi sisa yang dipaksa muat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- ================= CARA KERJA ================= -->
+  <section class="section" id="cara-kerja">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Empat langkah.</h2>
+      <p class="sec-note" data-r>Mulai dari chat. Sisanya kita jalan bareng.</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-r>
+        <span class="step-num">01</span>
+        <h3 class="step-title">Chat WA</h3>
+        <p class="step-text">Ceritakan bisnismu lewat WhatsApp. Konsultasi 24 jam, tanpa biaya.</p>
+      </div>
+      <div class="step" data-r>
+        <span class="step-num">02</span>
+        <h3 class="step-title">Wawancara singkat</h3>
+        <p class="step-text">Kami tanya kebutuhan, gaya, dan hal yang wajib ada di halaman.</p>
+      </div>
+      <div class="step" data-r>
+        <span class="step-num">03</span>
+        <h3 class="step-title">Design dibuat &amp; dipoles bergilir</h3>
+        <p class="step-text">Konsep disusun, dipoles, lalu ditunjukkan ke kamu untuk dikomentari.</p>
+      </div>
+      <div class="step" data-r>
+        <span class="step-num">04</span>
+        <h3 class="step-title">Kamu nilai, revisi, jadi</h3>
+        <p class="step-text">Nilai hasilnya, minta revisi, lalu website siap dipakai.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- ================= HARGA ================= -->
+  <section class="section" id="harga">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Satu angka.</h2>
+      <p class="sec-note" data-r>Bukan daftar paket. Mulai 500rb, dijelaskan di depan.</p>
+    </div>
+    <div class="price-panel" data-r>
+      <div class="price-left">
+        <p class="price-kicker">Landing page custom</p>
+        <p class="price-big"><span class="sr">Mulai 500rb</span><span class="mu" aria-hidden="true">Mulai</span> <span class="pn" aria-hidden="true" data-to="500"><b>500</b></span><span aria-hidden="true">rb</span></p>
+        <p class="price-sub">Design anti-template, tampilan HP setara desktop, booking langsung ke WhatsApp.</p>
+        <a class="btn btn-amber" href="https://wa.me/6281246027946" target="_blank" rel="noopener">Tanya harga &amp; jadwal</a>
+      </div>
+      <div class="price-right">
+        <ul class="price-list">
+          <li style="--n:0">Satu halaman landing page, design custom dari nol</li>
+          <li style="--n:1">Tampilan HP dan desktop dirancang setara</li>
+          <li style="--n:2">Tombol dan tautan langsung ke WhatsApp</li>
+          <li style="--n:3">Revisi bergilir setelah kamu menilai hasilnya</li>
+          <li style="--n:4">Konsultasi 24 jam lewat chat</li>
+        </ul>
+        <p class="price-note">Catatan: domain &amp; hosting diatur terpisah. Backend/database belum termasuk dalam penawaran ini.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Tanya dulu.</h2>
+      <p class="sec-note" data-r>Jawaban lugas sebelum kamu chat.</p>
+    </div>
+    <div class="faq">
+      <details class="faq-item" name="faq" data-r>
+        <summary><span>Berapa lama prosesnya?</span></summary>
+        <p class="faq-a">Tergantung materi dan jumlah revisi. Setelah wawancara singkat, kami kasih perkiraan jadwal yang jelas di WhatsApp — bukan janji seragam untuk semua orang.</p>
+      </details>
+      <details class="faq-item" name="faq" data-r>
+        <summary><span>Perlu siapin apa?</span></summary>
+        <p class="faq-a">Foto, menu atau daftar harga, jam buka, dan info kontak. Kalau belum lengkap, kita bahas urutannya di chat.</p>
+      </details>
+      <details class="faq-item" name="faq" data-r>
+        <summary><span>Domain dan hosting bagaimana?</span></summary>
+        <p class="faq-a">Diatur terpisah di luar penawaran ini. Kami bantu arahkan pilihan yang masuk akal untuk bisnismu lewat chat, tanpa paket yang dipaksakan.</p>
+      </details>
+      <details class="faq-item" name="faq" data-r>
+        <summary><span>Bisa revisi?</span></summary>
+        <p class="faq-a">Bisa. Revisi dilakukan bergilir setelah kamu menilai hasilnya.</p>
+      </details>
+      <details class="faq-item" name="faq" data-r>
+        <summary><span>Ada backend atau database?</span></summary>
+        <p class="faq-a">Belum. Penawaran ini fokus ke landing page. Kalau butuh fitur di luar itu, kita bahas dulu di chat.</p>
+      </details>
+      <details class="faq-item" name="faq" data-r>
+        <summary><span>Website bisa dibuka di HP?</span></summary>
+        <p class="faq-a">Ya. Tampilan HP dirancang setara desktop, bukan versi sisa.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+  <!-- ================= PENUTUP ================= -->
+  <section class="closing" id="penutup">
+  <div class="wrap">
+    <h2 class="closing-title">Mulai dari chat.</h2>
+    <p class="closing-sub" data-r>Isi tiga kolom ini, pesan WhatsApp-nya tersusun otomatis. Atau langsung chat kalau lebih suka.</p>
+
+    <form class="lf" id="lead" novalidate data-r>
+      <div class="lf-fields">
+        <div class="field">
+          <label for="nama">Nama</label>
+          <input id="nama" name="nama" type="text" placeholder="Nama kamu" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="bisnis">Jenis bisnis</label>
+          <input id="bisnis" name="bisnis" type="text" placeholder="Contoh: kedai kopi, barbershop">
+        </div>
+        <div class="field">
+          <label for="kebutuhan">Kebutuhan</label>
+          <textarea id="kebutuhan" name="kebutuhan" rows="3" placeholder="Ceritakan singkat website yang kamu butuhkan"></textarea>
+        </div>
+      </div>
+      <div class="lf-prev">
+        <p class="lf-prev-h"><span>Pesan yang akan terkirim</span><span class="lf-meter" aria-hidden="true"><i></i><i></i><i></i></span></p>
+        <div class="wa-bubble" id="bubble">Halo Nauli Creative Studio, saya mau konsultasi. Saya lihat penawaran landing page mulai 500rb.</div>
+        <p class="lf-cap">Ini isi persis pesan yang terbuka di WhatsApp. Masih bisa kamu ubah di sana.</p>
+      </div>
+      <div class="lf-send">
+        <button type="submit" class="btn btn-amber btn-wide">Susun pesan WhatsApp</button>
+        <p class="form-hint">Tombol ini menyusun pesan, lalu membuka WhatsApp — tidak ada data yang disimpan.</p>
+      </div>
+    </form>
+
+    <a class="wa-giant" data-r href="https://wa.me/6281246027946" target="_blank" rel="noopener">
+      <span class="wa-giant-label">Chat WA Sekarang</span>
+      <span class="wa-giant-num">0812-4602-7946 · Konsultasi 24 jam</span>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot wrap">
+  <span>Nauli Creative Studio — website custom mulai 500rb.</span>
+  <a href="https://wa.me/6281246027946" target="_blank" rel="noopener">WhatsApp 0812-4602-7946</a>
+</footer>
+
+<a class="fab" href="https://wa.me/6281246027946" target="_blank" rel="noopener" aria-label="Chat WhatsApp 0812-4602-7946">WA</a>
+
+<script>
+(function(){
+  var fine = window.matchMedia('(pointer:fine)').matches;
+  var deck = document.querySelector('.hero-deck');
+  var cards = deck ? Array.prototype.slice.call(deck.querySelectorAll('.pcard')) : [];
+  var depths = cards.map(function(c){
+    var v = parseFloat(getComputedStyle(c).getPropertyValue('--depth'));
+    return isNaN(v) ? 1 : v;
+  });
+  var px = 0, py = 0, sy = 0, raf = null;
+
+  function desktop(){ return window.innerWidth > 980; }
+
+  function reset(){
+    cards.forEach(function(c){
+      c.style.setProperty('--tx','0px');
+      c.style.setProperty('--ty','0px');
+    });
+  }
+
+  function apply(){
+    raf = null;
+    if(!deck || !cards.length) return;
+    if(!fine || !desktop()){ reset(); return; }
+    var r = deck.getBoundingClientRect();
+    if(r.bottom < -120 || r.top > window.innerHeight + 120) return;
+    var cx = r.left + r.width / 2;
+    var cy = r.top + r.height / 2;
+    var nx = (px - cx) / Math.max(r.width, 1);
+    var ny = (py - cy) / Math.max(r.height, 1);
+    var scrollShift = Math.min(sy, 900) * 0.05;
+    cards.forEach(function(c, i){
+      var d = depths[i] || 1;
+      c.style.setProperty('--tx', (nx * 30 * d) + 'px');
+      c.style.setProperty('--ty', ((ny * 22) + scrollShift * d) + 'px');
+    });
+  }
+
+  function schedule(){ if(!raf) raf = requestAnimationFrame(apply); }
+
+  window.addEventListener('pointermove', function(e){ px = e.clientX; py = e.clientY; schedule(); }, {passive:true});
+  window.addEventListener('scroll', function(){ sy = window.scrollY; schedule(); }, {passive:true});
+  window.addEventListener('resize', schedule);
+
+  // lead form -> WhatsApp
+  var form = document.getElementById('lead-form');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var fd = new FormData(form);
+      var nama = (fd.get('nama') || '').toString().trim();
+      var bisnis = (fd.get('bisnis') || '').toString().trim();
+      var kebutuhan = (fd.get('kebutuhan') || '').toString().trim();
+      var msg = 'Halo Nauli Creative Studio, ';
+      msg += nama ? 'saya ' + nama + '. ' : 'saya mau konsultasi. ';
+      if(bisnis) msg += 'Bisnis: ' + bisnis + '. ';
+      if(kebutuhan) msg += 'Kebutuhan: ' + kebutuhan + '. ';
+      msg += 'Saya lihat penawaran landing page mulai 500rb.';
+      var url = 'https://wa.me/6281246027946?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  var hero=document.querySelector('.e-hero'), rail=document.querySelector('.e-rail');
+  if(!rail) return;
+  var cards=[].slice.call(rail.children),
+      shots=[].slice.call(document.querySelectorAll('.e-row .e-shot')),
+      calm=matchMedia('(prefers-reduced-motion:reduce)').matches,
+      active=0, raf=0, down=null, moved=false;
+
+  function go(i,how){
+    var c=cards[Math.max(0,Math.min(cards.length-1,i))];
+    rail.scrollTo({left:c.offsetLeft+c.offsetWidth/2-rail.clientWidth/2, behavior:how||(calm?'auto':'smooth')});
+  }
+  function paint(){
+    raf=0;
+    var mid=rail.scrollLeft+rail.clientWidth/2, best=1e9;
+    cards.forEach(function(c,i){
+      var d=Math.max(-1.4,Math.min(1.4,(c.offsetLeft+c.offsetWidth/2-mid)/c.offsetWidth));
+      c.style.setProperty('--d',calm?0:d);
+      c.style.setProperty('--a',Math.abs(d));
+      if(Math.abs(d)<best){best=Math.abs(d);active=i;}
+    });
+    hero.style.setProperty('--glow',cards[active].dataset.glow);
+    if(!calm) shots.forEach(function(s){
+      var r=s.getBoundingClientRect(), p=(innerHeight-r.top)/(innerHeight+r.height);
+      s.style.setProperty('--y',Math.max(0,Math.min(1,p))*100+'%');
+    });
+  }
+  function ask(){ if(!raf) raf=requestAnimationFrame(paint); }
+  rail.addEventListener('scroll',ask,{passive:true});
+  addEventListener('scroll',ask,{passive:true});
+  addEventListener('resize',ask);
+
+  rail.addEventListener('pointerdown',function(e){
+    moved=false;
+    if(e.pointerType==='mouse' && !e.button) down={x:e.clientX,s:rail.scrollLeft,i:active};
+  });
+  addEventListener('pointermove',function(e){
+    if(down){
+      var dx=e.clientX-down.x;
+      if(Math.abs(dx)>6){moved=true;rail.classList.add('drag');}
+      rail.scrollLeft=down.s-dx*1.3;
+      return;
+    }
+    if(calm || e.pointerType!=='mouse') return;
+    var c=cards[active], r=c.getBoundingClientRect(), on=c.contains(e.target);
+    c.style.setProperty('--ry',on?((e.clientX-r.left)/r.width-.5)*10+'deg':'0deg');
+    c.style.setProperty('--rx',on?(.5-(e.clientY-r.top)/r.height)*10+'deg':'0deg');
+  });
+  addEventListener('pointerup',function(e){
+    if(!down) return;
+    var s=down, dx=e.clientX-s.x; down=null;
+    if(!moved) return;
+    rail.classList.remove('drag');
+    go(active===s.i && Math.abs(dx)>40 ? s.i+(dx<0?1:-1) : active);
+  });
+
+  var dlg=document.querySelector('.e-view'), box=dlg.querySelector('.e-scroll');
+  document.querySelectorAll('.e-win').forEach(function(w){
+    w.addEventListener('click',function(e){
+      var i=cards.indexOf(w);
+      if(i>-1){
+        if(moved && e.detail) return;
+        if(i!==active){go(i);return;}
+      }
+      var n=w.dataset.name, img=new Image();
+      dlg.querySelector('strong').textContent=n;
+      img.alt='Screenshot penuh contoh '+n;
+      img.onerror=function(){box.textContent='Screenshot belum dipasang.';};
+      img.src='contoh/'+n.toLowerCase().replace(' ','-')+'.webp';
+      box.textContent=''; box.appendChild(img);
+      dlg.querySelector('a').href='https://wa.me/6281246027946?text='+encodeURIComponent('Halo Nauli, saya mau tanya landing page custom dengan rasa seperti contoh '+n+'.');
+      dlg.showModal(); box.scrollTop=0;
+    });
+  });
+  dlg.querySelector('button').onclick=function(){dlg.close();};
+  dlg.onclick=function(e){if(e.target===dlg) dlg.close();};
+  document.querySelectorAll('[data-step]').forEach(function(b){
+    b.onclick=function(){go(active+Number(b.dataset.step));};
+  });
+
+  var fab=document.querySelector('.fab');
+  if(fab && 'IntersectionObserver' in window)
+    new IntersectionObserver(function(x){fab.classList.toggle('e-off',x[0].intersectionRatio>.35);},{threshold:[0,.35,.6]}).observe(hero);
+
+  paint();
+  setTimeout(function(){go(1);},500);
+})();
+</script>
+<script>
+/* POLES */
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},
+      $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))},
+      calm=matchMedia('(prefers-reduced-motion:reduce)').matches,
+      io='IntersectionObserver' in window;
+
+  /* 1 · form: pratinjau pesan hidup, isinya identik dengan yang dikirim */
+  (function(){
+    var f=$('#lead'); if(!f) return;
+    var keys=['nama','bisnis','kebutuhan'], bub=$('#bubble'), bars=$$('.lf-meter i',f),
+        btn=$('button[type=submit]',f), lab=btn.textContent, last={};
+    function val(k){return $('#'+k).value.trim()}
+    function parts(){
+      var n=val('nama'), b=val('bisnis'), k=val('kebutuhan'), p=[{t:'Halo Nauli Creative Studio, '}];
+      if(n) p.push({t:'saya '},{t:n,k:'nama'},{t:'. '}); else p.push({t:'saya mau konsultasi. '});
+      if(b) p.push({t:'Bisnis: '},{t:b,k:'bisnis'},{t:'. '});
+      if(k) p.push({t:'Kebutuhan: '},{t:k,k:'kebutuhan'},{t:'. '});
+      p.push({t:'Saya lihat penawaran landing page mulai 500rb.'});
+      return p;
+    }
+    function paint(){
+      var now={};
+      bub.textContent='';
+      parts().forEach(function(x){
+        if(!x.k){bub.appendChild(document.createTextNode(x.t));return}
+        var m=document.createElement('mark'); m.textContent=x.t; now[x.k]=x.t;
+        if(last[x.k]!==x.t && !calm) m.className='pop';
+        bub.appendChild(m);
+      });
+      last=now;
+      keys.forEach(function(k,i){
+        var on=!!val(k);
+        $('#'+k).parentNode.classList.toggle('ok',on);
+        bars[i].classList.toggle('on',on);
+      });
+    }
+    f.addEventListener('input',paint);
+    f.addEventListener('change',paint);
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var msg=parts().map(function(x){return x.t}).join('');
+      window.open('https://wa.me/6281246027946?text='+encodeURIComponent(msg),'_blank','noopener');
+      btn.classList.add('busy'); btn.textContent='Membuka WhatsApp…';
+      setTimeout(function(){btn.classList.remove('busy'); btn.textContent=lab},2200);
+    });
+    paint();
+  })();
+
+  if(calm || !io) return;
+
+  /* 2 · judul: kata naik dari balik garis */
+  function words(h){
+    var t=h.textContent.trim().split(/\s+/); h.textContent='';
+    t.forEach(function(w,i){
+      var o=document.createElement('span'), n=document.createElement('i');
+      o.className='w'; n.textContent=w; n.style.setProperty('--k',i);
+      o.appendChild(n); h.appendChild(o);
+      if(i<t.length-1) h.appendChild(document.createTextNode(' '));
+    });
+  }
+  var up=new IntersectionObserver(function(es){es.forEach(function(x){
+    if(x.isIntersecting){x.target.classList.add('up'); up.unobserve(x.target)}
+  })},{threshold:.4});
+  $$('.e-h2,.sec-title,.closing-title').forEach(function(h){words(h); up.observe(h)});
+
+  /* 3 · reveal: hanya yang masih di bawah layar; state sembunyi dilepas setelah selesai */
+  $$('.e-porto .sec-note,.e-name,.e-row .e-win,.e-end').forEach(function(e){e.setAttribute('data-r','')});
+  var ro=new IntersectionObserver(function(es){es.forEach(function(x){
+    if(!x.isIntersecting) return;
+    var el=x.target; ro.unobserve(el); el.classList.add('in');
+    setTimeout(function(){el.classList.remove('rv','in')},1800);
+  })},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  $$('[data-r]').forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top<innerHeight*.92 && r.bottom>0) return;
+    var n=0, p=el.previousElementSibling;
+    while(p){if(p.hasAttribute('data-r')) n++; p=p.previousElementSibling}
+    el.style.setProperty('--dl',Math.min(n*90,450)+'ms');
+    el.classList.add('rv'); ro.observe(el);
+  });
+
+  /* 4 · adegan sekali jalan: harga dan penutup */
+  function count(){
+    var b=$('.pn b'); if(!b) return;
+    var to=+b.parentNode.getAttribute('data-to'), t0=0;
+    function f(t){
+      t0=t0||t;
+      var p=Math.min(1,(t-t0)/1100);
+      b.textContent=Math.round(to*(1-Math.pow(1-p,4)));
+      if(p<1) requestAnimationFrame(f);
+    }
+    b.textContent='0'; requestAnimationFrame(f);
+  }
+  function scene(el,th,fn){
+    if(!el) return;
+    if(el.getBoundingClientRect().top<innerHeight*.6){el.classList.add('lit'); if(fn) fn(); return}
+    el.classList.add('arm');
+    var so=new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting) return;
+      so.disconnect(); el.classList.remove('arm'); el.classList.add('lit'); if(fn) fn();
+    },{threshold:th});
+    so.observe(el);
+  }
+  scene($('.price-panel'),.4,count);
+  scene($('#penutup'),.15);
+
+  /* 5 · cara kerja: garis terisi mengikuti scroll, langkah menyala saat dilewati */
+  var st=$('.steps');
+  if(st){
+    var sc=[].slice.call(st.children), raf=0;
+    var tick=function(){
+      raf=0;
+      var r=st.getBoundingClientRect(),
+          p=Math.max(0,Math.min(1,(innerHeight*.75-r.top)/Math.max(r.height,innerHeight*.45)));
+      st.style.setProperty('--p',p.toFixed(3));
+      sc.forEach(function(s,i){s.classList.toggle('on',p>=(i+.12)/sc.length)});
+    };
+    var ask=function(){if(!raf) raf=requestAnimationFrame(tick)};
+    st.classList.add('live');
+    addEventListener('scroll',ask,{passive:true});
+    addEventListener('resize',ask);
+    tick();
+  }
+
+  /* 6 · kartu "Yang kamu dapat": sorot cahaya mengikuti kursor (hanya mouse) */
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    $$('.get-item').forEach(function(c){
+      c.addEventListener('pointermove',function(e){
+        var r=c.getBoundingClientRect();
+        c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+        c.style.setProperty('--my',(e.clientY-r.top)+'px');
+      },{passive:true});
+    });
+  }
+})();
+</script>
+</body>
+</html>
