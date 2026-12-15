@@ -381,6 +381,8 @@ p{margin:0}
 .e-shot{display:block;position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--c);color:var(--f,#F3E7D3)}
 .e-shot b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;font:400 clamp(2.4rem,5vw,4.8rem)/.9 var(--display);text-transform:uppercase}
 .e-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--y,0%);pointer-events:none}
+.e-shot iframe.e-live{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;transform:scale(var(--s,.4));opacity:0;transition:opacity .6s;pointer-events:none;background:#fff}
+.e-shot iframe.e-live.on{opacity:1}
 .e-lab{display:block;padding:7px 12px 9px;font-size:10px;line-height:1.5;color:var(--muted)}
 .e-buy{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;padding:0 var(--pad)}
 .e-price{margin:0;font:400 clamp(2.5rem,5vw,4rem)/1 var(--display);color:var(--amber)}
@@ -950,6 +952,18 @@ p{margin:0}
       if(Math.abs(d)<best){best=Math.abs(d);active=i;}
     });
     hero.style.setProperty('--glow',cards[active].dataset.glow);
+    clearTimeout(paint.t);
+    paint.t=setTimeout(function(){
+      var c=cards[active], shot=c.querySelector('.e-shot');
+      if(!shot || shot.querySelector('iframe')) return;
+      var fr=document.createElement('iframe');
+      fr.className='e-live'; fr.title='Pratinjau hidup '+c.dataset.name;
+      fr.setAttribute('tabindex','-1'); fr.setAttribute('aria-hidden','true');
+      shot.style.setProperty('--s',shot.clientWidth/1280);
+      fr.onload=function(){fr.classList.add('on');};
+      fr.src='contoh/'+c.dataset.name.toLowerCase().replace(' ','-')+'.html';
+      shot.appendChild(fr);
+    },400);
     if(!calm) shots.forEach(function(s){
       var r=s.getBoundingClientRect(), p=(innerHeight-r.top)/(innerHeight+r.height);
       s.style.setProperty('--y',Math.max(0,Math.min(1,p))*16+'%');
