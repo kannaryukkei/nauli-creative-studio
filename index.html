@@ -81,6 +81,21 @@ p{margin:0}
 }
 .head-wa::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(232,163,61,.18)}
 .head-wa:hover{border-color:var(--amber);color:var(--cream)}
+.head-right{display:flex;align-items:center;gap:10px}
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.lang-toggle button{border:0;background:none;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);padding:5px 10px;border-radius:999px;transition:background .25s,color .25s}
+.lang-toggle button[aria-pressed="true"]{background:var(--amber);color:#17110C}
+.lang-toggle button:hover{color:var(--cream)}
+.lang-toggle button[aria-pressed="true"]:hover{color:#17110C}
+@media (max-width:560px){
+  .head-right{gap:7px}
+  .head-wa{font-size:10px;padding:7px 9px}
+  .lang-toggle button{padding:4px 8px;font-size:10px}
+  .brand-name{font-size:1rem}
+}
+@media (max-width:380px){.brand-name{display:none}}
+html[lang="en"] .price-big{font-size:clamp(3.2rem,8vw,6.4rem);white-space:nowrap}
+html[lang="en"] .price-big .pn{margin-left:-.16em}
 
 /* ---------- shared type ---------- */
 .eyebrow{
@@ -414,14 +429,18 @@ p{margin:0}
 @media(max-width:700px){
   .e-hero{--t:16.8vw;min-height:0;justify-content:flex-start}
   .e-title{white-space:normal}.e-title span{display:block}
-  .e-rail{--w:76vw;gap:8px;padding-bottom:20px}
-  .e-shot{aspect-ratio:4/5;max-height:32svh}
+  .e-rail{--w:84vw;gap:10px;padding-bottom:20px}
+  .e-shot{aspect-ratio:16/10;max-height:none}
+  .grain{display:none}
+  .thread path{animation:none}
+  .e-win{box-shadow:0 18px 36px -18px #000}
+  .e-hero::before{transition:none}
   .e-buy{gap:8px 14px}.e-buy .btn{padding:14px 18px}
   .e-nav{display:none}
   .e-row{display:block}
   .e-row:nth-of-type(n) .e-name{text-align:left}
   .e-row .e-win{margin-top:-20px}
-  .e-row .e-shot{max-height:none}
+  .e-row .e-shot{aspect-ratio:16/10;max-height:none}
 }
 
 
@@ -570,6 +589,9 @@ p{margin:0}
 <meta property="og:url" content="https://naulicreativestudio.com/">
 <meta property="og:image" content="https://naulicreativestudio.com/og-nauli.jpg">
 <link rel="canonical" href="https://naulicreativestudio.com/">
+<link rel="alternate" hreflang="id" href="https://naulicreativestudio.com/?lang=id">
+<link rel="alternate" hreflang="en" href="https://naulicreativestudio.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://naulicreativestudio.com/">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Nauli Creative Studio","description":"Landing page custom mulai 500rb, design anti-template, booking langsung ke WhatsApp.","telephone":"+62-812-4602-7946","priceRange":"Rp500.000+","contactPoint":{"@type":"ContactPoint","telephone":"+62-812-4602-7946","contactType":"sales"}}
@@ -588,7 +610,13 @@ p{margin:0}
       <img src="data:image/png;base64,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" alt="" width="34" height="34"><span class="brand-name">Nauli</span>
       <span class="brand-sub">Creative Studio</span>
     </a>
-    <a class="head-wa" href="https://wa.me/6281246027946" target="_blank" rel="noopener">0812-4602-7946</a>
+    <div class="head-right">
+      <div class="lang-toggle" role="group" aria-label="Bahasa / Language">
+        <button type="button" data-lang="id" aria-pressed="true">ID</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="head-wa" href="https://wa.me/6281246027946" target="_blank" rel="noopener">0812-4602-7946</a>
+    </div>
   </div>
 </header>
 
@@ -776,7 +804,7 @@ p{margin:0}
           <li style="--n:0">Satu halaman landing page, design custom dari nol</li>
           <li style="--n:1">Tampilan HP dan desktop dirancang setara</li>
           <li style="--n:2">Tombol dan tautan langsung ke WhatsApp</li>
-          <li style="--n:3">Revisi bergilir setelah kamu menilai hasilnya</li>
+          <li style="--n:3">2x revisi setelah kamu menilai hasilnya</li>
           <li style="--n:4">Konsultasi 24 jam lewat chat</li>
         </ul>
         <p class="price-note">Catatan: domain &amp; hosting diatur terpisah. Backend/database belum termasuk dalam penawaran ini.</p>
@@ -807,7 +835,7 @@ p{margin:0}
       </details>
       <details class="faq-item" name="faq" data-r>
         <summary><span>Bisa revisi?</span></summary>
-        <p class="faq-a">Bisa. Revisi dilakukan bergilir setelah kamu menilai hasilnya.</p>
+        <p class="faq-a">Bisa, 2 putaran revisi setelah kamu menilai hasilnya. Di luar itu kita bahas dulu di chat.</p>
       </details>
       <details class="faq-item" name="faq" data-r>
         <summary><span>Ada backend atau database?</span></summary>
@@ -957,25 +985,48 @@ p{margin:0}
     hero.style.setProperty('--glow',cards[active].dataset.glow);
     clearTimeout(paint.t);
     paint.t=setTimeout(function(){
+      if(!heroOn) return;
       cards.forEach(function(x,i){ if(i!==active){var f=x.querySelector('iframe.e-live'); if(f) f.remove();} });
       var c=cards[active], shot=c.querySelector('.e-shot');
-      if(!shot || shot.querySelector('iframe')) return;
+      if(!shot) return;
+      if(shot.querySelector('iframe')){ shot.style.setProperty('--s',shot.clientWidth/1280); return; }
+      var conn=navigator.connection;
+      if(conn && (conn.saveData || /2g/.test(conn.effectiveType||''))) return;
       var fr=document.createElement('iframe');
       fr.className='e-live'; fr.title='Pratinjau hidup '+c.dataset.name;
       fr.setAttribute('tabindex','-1'); fr.setAttribute('aria-hidden','true');
       shot.style.setProperty('--s',shot.clientWidth/1280);
-      fr.onload=function(){fr.classList.add('on');};
+      fr.onload=function(){
+        var show=function(){fr.classList.add('on');};
+        try{
+          var d=fr.contentDocument, imgs=[].slice.call(d.images).filter(function(i){return !i.complete;});
+          var waits=imgs.map(function(i){return new Promise(function(r){i.onload=i.onerror=r;});});
+          if(d.fonts && d.fonts.ready) waits.push(d.fonts.ready);
+          Promise.race([Promise.all(waits),new Promise(function(r){setTimeout(r,8000);})]).then(function(){
+            var broken=[].slice.call(d.images).some(function(i){return i.complete && !i.naturalWidth;});
+            if(!broken) setTimeout(show,250);
+          });
+        }catch(e){ setTimeout(show,900); }
+      };
       fr.src='contoh/'+c.dataset.name.toLowerCase().replace(' ','-')+'.html';
       shot.appendChild(fr);
     },700);
-    if(!calm) shots.forEach(function(s){
+    if(!calm && innerWidth>700) shots.forEach(function(s){
       var r=s.getBoundingClientRect(), p=(innerHeight-r.top)/(innerHeight+r.height);
       s.style.setProperty('--y',Math.max(0,Math.min(1,p))*16+'%');
     });
   }
   function ask(){ if(!raf) raf=requestAnimationFrame(paint); }
+  var heroOn=true;
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(x){
+      heroOn=x[0].isIntersecting;
+      if(!heroOn){ var f=rail.querySelector('iframe.e-live'); if(f) f.remove(); }
+      else ask();
+    },{threshold:.05}).observe(hero);
+  }
   rail.addEventListener('scroll',ask,{passive:true});
-  addEventListener('scroll',ask,{passive:true});
+  addEventListener('scroll',function(){ if(heroOn || innerWidth>700) ask(); },{passive:true});
   addEventListener('resize',ask);
 
   rail.addEventListener('pointerdown',function(e){
@@ -1012,10 +1063,10 @@ p{margin:0}
       }
       var n=w.dataset.name, fr=document.createElement('iframe');
       dlg.querySelector('strong').textContent=n;
-      fr.title='Website contoh '+n+' — bisa digulir dan diklik';
+      fr.title=(window.__nauliLang==='en'?'Concept website ':'Website contoh ')+n+(window.__nauliLang==='en'?' — scroll and click through it':' — bisa digulir dan diklik');
       fr.src='contoh/'+n.toLowerCase().replace(' ','-')+'.html';
       box.textContent=''; box.appendChild(fr);
-      dlg.querySelector('a').href='https://wa.me/6281246027946?text='+encodeURIComponent('Halo Nauli, saya mau tanya landing page custom dengan rasa seperti contoh '+n+'.');
+      dlg.querySelector('a').href='https://wa.me/6281246027946?text='+encodeURIComponent(window.__nauliLang==='en'?('Hi Nauli, I would like a custom landing page with a feel like the '+n+' concept.'):('Halo Nauli, saya mau tanya landing page custom dengan rasa seperti contoh '+n+'.'));
       dlg.showModal(); box.scrollTop=0;
     });
   });
@@ -1049,11 +1100,13 @@ p{margin:0}
         btn=$('button[type=submit]',f), lab=btn.textContent, last={};
     function val(k){return $('#'+k).value.trim()}
     function parts(){
-      var n=val('nama'), b=val('bisnis'), k=val('kebutuhan'), p=[{t:'Halo Nauli Creative Studio, '}];
-      if(n) p.push({t:'saya '},{t:n,k:'nama'},{t:'. '}); else p.push({t:'saya mau konsultasi. '});
-      if(b) p.push({t:'Bisnis: '},{t:b,k:'bisnis'},{t:'. '});
-      if(k) p.push({t:'Kebutuhan: '},{t:k,k:'kebutuhan'},{t:'. '});
-      p.push({t:'Saya lihat penawaran landing page mulai 500rb.'});
+      var n=val('nama'), b=val('bisnis'), k=val('kebutuhan'), en=window.__nauliLang==='en',
+          p=[{t:en?'Hi Nauli Creative Studio, ':'Halo Nauli Creative Studio, '}];
+      if(n) p.push({t:en?"I'm ":'saya '},{t:n,k:'nama'},{t:'. '});
+      else p.push({t:en?"I'd like a consultation. ":'saya mau konsultasi. '});
+      if(b) p.push({t:en?'Business: ':'Bisnis: '},{t:b,k:'bisnis'},{t:'. '});
+      if(k) p.push({t:en?'I need: ':'Kebutuhan: '},{t:k,k:'kebutuhan'},{t:'. '});
+      p.push({t:en?'I saw your custom landing page offer starting at $99.':'Saya lihat penawaran landing page mulai 500rb.'});
       return p;
     }
     function paint(){
@@ -1072,14 +1125,15 @@ p{margin:0}
         bars[i].classList.toggle('on',on);
       });
     }
+    window.__nauliRepaintForm=paint;
     f.addEventListener('input',paint);
     f.addEventListener('change',paint);
     f.addEventListener('submit',function(e){
       e.preventDefault();
       var msg=parts().map(function(x){return x.t}).join('');
       window.open('https://wa.me/6281246027946?text='+encodeURIComponent(msg),'_blank','noopener');
-      btn.classList.add('busy'); btn.textContent='Membuka WhatsApp…';
-      setTimeout(function(){btn.classList.remove('busy'); btn.textContent=lab},2200);
+      btn.classList.add('busy'); btn.textContent=window.__nauliLang==='en'?'Opening WhatsApp…':'Membuka WhatsApp…';
+      setTimeout(function(){btn.classList.remove('busy'); btn.textContent=window.__nauliLang==='en'?'Compose WhatsApp message':lab},2200);
     });
     paint();
   })();
@@ -1170,6 +1224,208 @@ p{margin:0}
       },{passive:true});
     });
   }
+})();
+</script>
+
+<script>
+/* ===== ID / EN ===== */
+(function(){
+  var EN = {
+    "Bukan":"Not a",
+    "Etalase contoh website":"Concept website showcase",
+    "Florist":"Florist","Kedai kopi":"Coffee shop","Barbershop":"Barbershop","Studio pilates":"Pilates studio",
+    "Contoh — ilustrasi, bukan klien nyata":"Concept — illustration, not a real client",
+    "mulai":"from","500rb":"$99",
+    "Chat WhatsApp":"Chat on WhatsApp",
+    "Karya sebelumnya":"Previous concept","Karya berikutnya":"Next concept",
+    "Seret etalasenya, ketuk untuk buka. Landing page custom · 0812-4602-7946 · konsultasi 24 jam":
+      "Drag the showcase, tap to open. Custom landing page · +62 812-4602-7946 · 24-hour consultation",
+    "Lima konsep, lima rasa. Semuanya ilustrasi, bukan klien nyata.":
+      "Five concepts, five flavors. All illustrations, not real clients.",
+    "Kedai Kopi · Surabaya":"Coffee shop · Surabaya","Studio Pilates":"Pilates studio",
+    "Buka penuh":"Open full",
+    "Secangkir pagi yang tidak buru-buru.":"A morning cup that never rushes.",
+    "Potong rambut sebelum senja turun.":"A haircut before dusk falls.",
+    "Cukur rapi, pulang percaya diri.":"A clean shave, walk out confident.",
+    "Tubuh bergerak, pikiran lega.":"Body in motion, mind at ease.",
+    "Bunga untuk hari yang baru.":"Flowers for a brand-new day.",
+    "landing page custom, mulai":"custom landing page, from",
+    "Chat WA 0812-4602-7946":"Chat on WhatsApp",
+    "Pratinjau contoh":"Concept preview","Tutup":"Close",
+    "Tanya yang rasanya begini":"Ask for one like this",
+    "Tanpa jargon. Ini yang kamu pegang setelah chat.":"No jargon. This is what you walk away with after one chat.",
+    "Design custom anti-template":"Custom design, anti-template",
+    "Dibuat dari nol untuk bisnismu. Bukan tema yang sama dengan seribu orang lain.":
+      "Built from scratch for your business. Not the same theme a thousand others are using.",
+    "Booking langsung ke WhatsApp":"Bookings straight to WhatsApp",
+    "Harga, jadwal, dan booking — semuanya lewat chat. Tanpa formulir panjang.":
+      "Prices, schedules, and bookings — all through chat. No long forms.",
+    "Harga di depan":"Price up front",
+    "Mulai 500rb, dijelaskan sejak awal. Tidak ada angka yang muncul belakangan.":
+      "From $99, explained from the start. No numbers appearing later.",
+    "HP setara desktop":"Mobile equal to desktop",
+    "Tampilan ponsel dirancang serius, bukan versi sisa yang dipaksa muat.":
+      "The phone view is designed seriously, not a leftover squeezed to fit.",
+    "Mulai dari chat. Sisanya kita jalan bareng.":"Start with a chat. We walk the rest together.",
+    "Chat WA":"Chat on WhatsApp",
+    "Ceritakan bisnismu lewat WhatsApp. Konsultasi 24 jam, tanpa biaya.":
+      "Tell us about your business on WhatsApp. 24-hour consultation, free.",
+    "Wawancara singkat":"A short interview",
+    "Kami tanya kebutuhan, gaya, dan hal yang wajib ada di halaman.":
+      "We ask about your needs, your style, and what must be on the page.",
+    "Design dibuat & dipoles bergilir":"Design built and polished in rounds",
+    "Konsep disusun, dipoles, lalu ditunjukkan ke kamu untuk dikomentari.":
+      "The concept is composed, polished, then shown to you for comments.",
+    "Kamu nilai, revisi, jadi":"You judge, we revise, done",
+    "Nilai hasilnya, minta revisi, lalu website siap dipakai.":
+      "Judge the result, ask for revisions, and your website is ready to use.",
+    "Bukan daftar paket. Mulai 500rb, dijelaskan di depan.":
+      "Not a price list. From $99, explained up front.",
+    "Landing page custom":"Custom landing page",
+    "Design anti-template, tampilan HP setara desktop, booking langsung ke WhatsApp.":
+      "Anti-template design, mobile equal to desktop, bookings straight to WhatsApp.",
+    "Tanya harga & jadwal":"Ask price & schedule",
+    "Satu halaman landing page, design custom dari nol":"One landing page, custom design from scratch",
+    "Tampilan HP dan desktop dirancang setara":"Mobile and desktop designed as equals",
+    "Tombol dan tautan langsung ke WhatsApp":"Buttons and links straight to WhatsApp",
+    "2x revisi setelah kamu menilai hasilnya":"2 revision rounds after you judge the result",
+    "Konsultasi 24 jam lewat chat":"24-hour consultation over chat",
+    "Catatan: domain & hosting diatur terpisah. Backend/database belum termasuk dalam penawaran ini.":
+      "Note: domain & hosting are arranged separately. Backend/database is not included in this offer.",
+    "Jawaban lugas sebelum kamu chat.":"Straight answers before you chat.",
+    "Berapa lama prosesnya?":"How long does it take?",
+    "Tergantung materi dan jumlah revisi. Setelah wawancara singkat, kami kasih perkiraan jadwal yang jelas di WhatsApp — bukan janji seragam untuk semua orang.":
+      "It depends on your materials and revision rounds. After the short interview, we give you a clear schedule estimate on WhatsApp — not a one-size-fits-all promise.",
+    "Perlu siapin apa?":"What do I need to prepare?",
+    "Foto, menu atau daftar harga, jam buka, dan info kontak. Kalau belum lengkap, kita bahas urutannya di chat.":
+      "Photos, your menu or price list, opening hours, and contact info. If it is not complete yet, we sort out the order in chat.",
+    "Domain dan hosting bagaimana?":"What about domain and hosting?",
+    "Diatur terpisah di luar penawaran ini. Kami bantu arahkan pilihan yang masuk akal untuk bisnismu lewat chat, tanpa paket yang dipaksakan.":
+      "Arranged separately, outside this offer. We help you pick what makes sense for your business over chat, with no forced bundles.",
+    "Bisa revisi?":"Can I ask for revisions?",
+    "Bisa, 2 putaran revisi setelah kamu menilai hasilnya. Di luar itu kita bahas dulu di chat.":
+      "Yes, 2 revision rounds after you judge the result. Anything beyond that, we discuss in chat first.",
+    "Ada backend atau database?":"Is there a backend or database?",
+    "Belum. Penawaran ini fokus ke landing page. Kalau butuh fitur di luar itu, kita bahas dulu di chat.":
+      "Not yet. This offer focuses on the landing page. If you need features beyond that, we discuss them in chat first.",
+    "Website bisa dibuka di HP?":"Does it work on phones?",
+    "Ya. Tampilan HP dirancang setara desktop, bukan versi sisa.":
+      "Yes. The mobile view is designed as an equal to desktop, not a leftover.",
+    "Isi tiga kolom ini, pesan WhatsApp-nya tersusun otomatis. Atau langsung chat kalau lebih suka.":
+      "Fill in these three fields and your WhatsApp message composes itself. Or just chat directly if you prefer.",
+    "Nama":"Name","Jenis bisnis":"Business type","Kebutuhan":"What you need",
+    "Nama kamu":"Your name",
+    "Contoh: kedai kopi, barbershop":"E.g. coffee shop, barbershop",
+    "Ceritakan singkat website yang kamu butuhkan":"Briefly describe the website you need",
+    "Pesan yang akan terkirim":"The message that will be sent",
+    "Ini isi persis pesan yang terbuka di WhatsApp. Masih bisa kamu ubah di sana.":
+      "This is exactly what opens in WhatsApp. You can still edit it there.",
+    "Susun pesan WhatsApp":"Compose WhatsApp message",
+    "Tombol ini menyusun pesan, lalu membuka WhatsApp — tidak ada data yang disimpan.":
+      "This button composes the message, then opens WhatsApp — no data is stored.",
+    "Chat WA Sekarang":"Chat on WhatsApp now",
+    "0812-4602-7946 · Konsultasi 24 jam":"+62 812-4602-7946 · 24-hour consultation",
+    "0812-4602-7946":"+62 812-4602-7946",
+    "Nauli Creative Studio — website custom mulai 500rb.":
+      "Nauli Creative Studio — custom websites from $99.",
+    "WhatsApp 0812-4602-7946":"WhatsApp +62 812-4602-7946",
+    "Chat WhatsApp 0812-4602-7946":"Chat on WhatsApp +62 812-4602-7946"
+  };
+  var HEADINGS = {
+    "Buka satu. Gulir sampai bawah.":"Open one. Scroll to the bottom.",
+    "Empat hal, jelas.":"Four things, made clear.",
+    "Empat langkah.":"Four steps.",
+    "Satu angka.":"One number.",
+    "Tanya dulu.":"Ask first.",
+    "Mulai dari chat.":"Start with a chat."
+  };
+  var META = {
+    id:{title:"Nauli Creative Studio — Website custom, bukan template. Mulai 500rb.",
+        desc:"Nauli Creative Studio: landing page custom mulai 500rb. Design anti-template, booking langsung ke WhatsApp, tampilan HP setara desktop. Konsultasi 24 jam."},
+    en:{title:"Nauli Creative Studio — Custom websites, not templates. From $99.",
+        desc:"Nauli Creative Studio: custom landing pages from $99. Anti-template design, bookings straight to WhatsApp, mobile equal to desktop. 24-hour consultation."}
+  };
+
+  /* kumpulkan text node asli (di luar heading animasi & harga besar) */
+  var nodes=[];
+  (function walk(el){
+    [].forEach.call(el.childNodes,function(n){
+      if(n.nodeType===3){
+        var t=n.nodeValue.trim();
+        if(t && EN.hasOwnProperty(t)) nodes.push({n:n,id:n.nodeValue,en:n.nodeValue.replace(t,EN[t])});
+      }else if(n.nodeType===1 && !/^(SCRIPT|STYLE)$/.test(n.tagName)
+               && !n.classList.contains('price-big')
+               && !n.classList.contains('e-h2') && !n.classList.contains('sec-title')
+               && !n.classList.contains('closing-title') && n.id!=='bubble'){
+        walk(n);
+      }
+    });
+  })(document.body);
+
+  var heads=[].slice.call(document.querySelectorAll('.e-h2,.sec-title,.closing-title'))
+    .map(function(h){return {h:h,id:h.textContent.trim().replace(/\s+/g,' ')};});
+
+  var attrs=[];
+  [].forEach.call(document.querySelectorAll('[placeholder],[aria-label],[alt]'),function(el){
+    ['placeholder','aria-label','alt'].forEach(function(a){
+      var v=el.getAttribute(a); if(!v) return;
+      var en = EN[v] || (v.indexOf('Contoh website ')===0 ? v.slice(15)+' website concept' : null);
+      if(en) attrs.push({el:el,a:a,id:v,en:en});
+    });
+  });
+
+  var waLinks=[].slice.call(document.querySelectorAll('a[href="https://wa.me/6281246027946"]'));
+  var pn=document.querySelector('.price-big .pn'), pnB=pn&&pn.querySelector('b'),
+      mu=document.querySelector('.price-big .mu'), sr=document.querySelector('.price-big .sr'),
+      suffix=pn&&pn.nextElementSibling;
+
+  function apply(lang){
+    var en = lang==='en';
+    window.__nauliLang = lang;
+    document.documentElement.lang = en?'en':'id';
+    nodes.forEach(function(x){ x.n.nodeValue = en?x.en:x.id; });
+    heads.forEach(function(x){
+      x.h.textContent = en?(HEADINGS[x.id]||x.id):x.id;
+      x.h.classList.add('up');
+    });
+    attrs.forEach(function(x){ x.el.setAttribute(x.a, en?x.en:x.id); });
+    if(pn){
+      pn.setAttribute('data-to', en?'99':'500');
+      if(pnB) pnB.textContent = en?'99':'500';
+      if(mu) mu.textContent = en?'From $':'Mulai';
+      if(sr) sr.textContent = en?'Starting at $99':'Mulai 500rb';
+      if(suffix) suffix.textContent = en?'':'rb';
+    }
+    waLinks.forEach(function(a){
+      a.href = en ? 'https://wa.me/6281246027946?text='+encodeURIComponent("Hi Nauli Creative Studio, I'd like a consultation about a custom landing page starting at $99.")
+                  : 'https://wa.me/6281246027946';
+    });
+    document.title = META[lang].title;
+    var md=document.querySelector('meta[name="description"]'); if(md) md.setAttribute('content',META[lang].desc);
+    var ogt=document.querySelector('meta[property="og:title"]'); if(ogt) ogt.setAttribute('content',META[lang].title);
+    var ogd=document.querySelector('meta[property="og:description"]'); if(ogd) ogd.setAttribute('content',META[lang].desc);
+    [].forEach.call(document.querySelectorAll('.lang-toggle button'),function(b){
+      b.setAttribute('aria-pressed', b.dataset.lang===lang?'true':'false');
+    });
+    if(window.__nauliRepaintForm) window.__nauliRepaintForm();
+    try{ localStorage.setItem('nauli-lang',lang); }catch(e){}
+    try{
+      var u=new URL(location.href); u.searchParams.set('lang',lang);
+      history.replaceState(null,'',u);
+    }catch(e){}
+  }
+
+  [].forEach.call(document.querySelectorAll('.lang-toggle button'),function(b){
+    b.addEventListener('click',function(){ apply(b.dataset.lang); });
+  });
+
+  var start='id';
+  try{
+    var q=new URLSearchParams(location.search).get('lang');
+    if(q==='en'||q==='id') start=q;
+    else if(localStorage.getItem('nauli-lang')==='en') start='en';
+  }catch(e){}
+  if(start==='en') apply('en'); else window.__nauliLang='id';
 })();
 </script>
 </body>
